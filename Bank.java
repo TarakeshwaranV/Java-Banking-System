@@ -8,7 +8,7 @@ class Bank {
             new LinkedHashMap<>();
 
     public BankAccount createSavingsAccount(
-            String name, double balance) {
+            String name, double balance,String pin) {
 
         if (balance < 1000) {
             System.out.println(
@@ -17,7 +17,7 @@ class Bank {
             return null;
         }
 
-        BankAccount account = new SavingsAccount(name, balance);
+        BankAccount account = new SavingsAccount(name, balance,pin);
 
         accounts.put(account.getAccountNumber(), account);
 
@@ -25,19 +25,37 @@ class Bank {
     }
 
     public BankAccount createCurrentAccount(
-            String name, double balance) {
+            String name, double balance,String pin) {
 
         if (balance < 0) {
             System.out.println("Initial balance cannot be negative.");
             return null;
         }
 
-        BankAccount account = new CurrentAccount(name, balance);
+        BankAccount account = new CurrentAccount(name, balance,pin);
 
         accounts.put(account.getAccountNumber(), account);
 
         return account;
     }
+    public Customer authenticateCustomer(int accountNumber, String pin) {
+
+    BankAccount account = accounts.get(accountNumber);
+
+    if (account == null) {
+        System.out.println("Account not found!");
+        return null;
+    }
+
+    Customer customer = new Customer(account);
+
+    if (customer.login(pin)) {
+        return customer;
+    }
+
+    System.out.println("Invalid PIN!");
+    return null;
+}
 
     public BankAccount findAccount(int accountNumber) {
 

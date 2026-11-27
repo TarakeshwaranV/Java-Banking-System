@@ -3,9 +3,9 @@ class SavingsAccount extends BankAccount {
 
     private static final double MINIMUM_BALANCE = 1000;
 
-    SavingsAccount(String name, double initialBalance) {
+    SavingsAccount(String name, double initialBalance,String pin) {
 
-        super(name, initialBalance);
+        super(name, initialBalance,pin);
     }
 
     @Override

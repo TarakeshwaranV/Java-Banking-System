@@ -3,9 +3,9 @@ class CurrentAccount extends BankAccount {
 
     private static final double OVERDRAFT_LIMIT = 5000;
 
-    CurrentAccount(String name, double initialBalance) {
+    CurrentAccount(String name, double initialBalance,String pin) {
 
-        super(name, initialBalance);
+        super(name, initialBalance,pin);
     }
 
     @Override

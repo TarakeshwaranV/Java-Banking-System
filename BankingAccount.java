@@ -8,6 +8,7 @@ abstract class BankAccount implements Transaction {
     private int accountNumber;
     private String accountHolder;
     private double balance;
+    private String pin;
 
     private ArrayList<String> transactionHistory =
             new ArrayList<>();
@@ -18,11 +19,12 @@ abstract class BankAccount implements Transaction {
 
     protected static final double MIN_DEPOSIT = 1.0;
 
-    BankAccount(String accountHolder, double initialBalance) {
+    BankAccount(String accountHolder, double initialBalance,String pin) {
 
         this.accountNumber = nextAccountNumber++;
         this.accountHolder = accountHolder;
         this.balance = initialBalance;
+            this.pin = pin;
 
         totalAccounts++;
 
@@ -88,7 +90,9 @@ abstract class BankAccount implements Transaction {
             System.out.println(transaction);
         }
     }
-
+    public boolean verifyPin(String enteredPin) {
+    return this.pin.equals(enteredPin);
+}
     public void displayDetails() {
 
         System.out.println("\n--- ACCOUNT DETAILS ---");
